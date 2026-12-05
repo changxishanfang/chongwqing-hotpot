@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一口锅里的山城 · 重庆火锅</title>
+<meta name="description" content="重庆火锅的科普与互动：从码头来历、山城气候、九宫格火候，到一锅底料怎么炒。最后夹一样菜，自己烫一次。">
+<style>
+  :root{
+    --paper:#f5eee2; --paper-2:#efe4d2; --ink:#211a15; --muted:#6f5f51;
+    --red:#a3271b; --red-2:#7d1a11; --gold:#b98a34; --green:#3f5b46;
+    --line:rgba(33,26,21,.16); --shadow:0 18px 50px rgba(80,40,25,.12);
+    --serif:"Songti SC","STSong","SimSun","Noto Serif SC",serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+  body{
+    margin:0; background:var(--paper); color:var(--ink); line-height:1.85;
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:radial-gradient(rgba(120,90,60,.07) 1px, transparent 1px);
+    background-size:3px 3px; opacity:.55;
+  }
+  a{color:inherit}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 32px; position:relative; z-index:1}
+  .skip{position:absolute; left:-9999px; top:0; background:var(--ink); color:#fff; padding:10px 16px; z-index:99}
+  .skip:focus{left:16px; top:16px}
+  .progress{position:fixed; top:0; left:0; height:2px; width:0; background:var(--red); z-index:60}
+
+  /* ---------- nav ---------- */
+  .nav{position:sticky; top:0; z-index:50; background:rgba(245,238,226,.88); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex; align-items:center; justify-content:space-between; height:64px}
+  .brand{font-family:var(--serif); font-size:19px; letter-spacing:.12em; margin:0}
+  .brand b{color:var(--red); font-weight:700}
+  .links{display:flex; gap:20px; font-size:14px}
+  .links a{color:var(--muted); text-decoration:none; padding:4px 0; border-bottom:1px solid transparent}
+  .links a:hover,.links a:focus-visible{color:var(--ink); border-bottom-color:var(--red); outline:none}
+
+  /* ---------- hero ---------- */
+  .hero{display:grid; grid-template-columns:1.08fr .92fr; gap:48px; align-items:center; padding-top:76px; padding-bottom:64px}
+  .eyebrow{font-size:12.5px; letter-spacing:.24em; color:var(--gold); margin:0}
+  h1{font-family:var(--serif); font-weight:700; font-size:clamp(42px,5.4vw,70px); line-height:1.12; letter-spacing:.03em; margin:14px 0 0}
+  h1 .nw{white-space:nowrap}
+  h1 .thin{display:block; font-size:.36em; font-weight:400; color:var(--muted); letter-spacing:.2em; margin-top:16px}
+  .lede{font-size:16.5px; color:#3a2f27; max-width:33em; margin:26px 0 0}
+  .lede em{font-style:normal; color:var(--red); border-bottom:1px solid rgba(163,39,27,.35)}
+  .cta{display:flex; gap:12px; flex-wrap:wrap; margin-top:30px}
+  .btn{display:inline-flex; align-items:center; gap:8px; padding:11px 22px; border:1px solid var(--ink); border-radius:999px;
+       background:transparent; color:var(--ink); font-size:14.5px; text-decoration:none; cursor:pointer; transition:.18s}
+  .btn:hover,.btn:focus-visible{background:var(--ink); color:var(--paper); outline:none}
+  .btn.primary{background:var(--red); border-color:var(--red); color:#fff}
+  .btn.primary:hover,.btn.primary:focus-visible{background:var(--red-2); border-color:var(--red-2)}
+  .hero-art{position:relative}
+  .hero-art svg{width:100%; height:auto; display:block}
+  .hero-art .cap{position:absolute; right:6px; bottom:-4px; font-size:12px; color:var(--muted); letter-spacing:.1em}
+
+  /* ---------- sections ---------- */
+  section{padding:82px 0; border-top:1px solid var(--line); scroll-margin-top:64px}
+  .sec-head{display:flex; align-items:baseline; gap:16px; margin-bottom:12px; flex-wrap:wrap}
+  .num{font-family:var(--serif); font-size:13px; letter-spacing:.2em; color:var(--gold); border:1px solid rgba(185,138,52,.45); padding:2px 8px; border-radius:999px}
+  h2{font-family:var(--serif); font-size:clamp(26px,3.3vw,38px); margin:0; letter-spacing:.03em; font-weight:700}
+  .sub{color:var(--muted); font-size:15px; margin:6px 0 0; max-width:40em}
+  h3{font-family:var(--serif); font-size:19px; margin:0 0 8px; letter-spacing:.02em}
+  p{margin:0 0 14px}
+  .body p{max-width:38em; color:#3f342b}
+  sup a{color:var(--red); text-decoration:none; font-size:11px; padding:0 1px; border-bottom:1px dotted rgba(163,39,27,.5)}
+  sup a:hover{background:rgba(163,39,27,.1)}
+
+  .split{display:grid; grid-template-columns:1fr 1fr; gap:44px; align-items:start}
+  .figure{margin:0}
+  .figure svg{width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:14px; background:rgba(255,255,255,.4)}
+  .figure figcaption{font-size:12.5px; color:var(--muted); margin-top:8px; letter-spacing:.02em}
+
+  /* timeline */
+  .tl{margin-top:26px}
+  .tl-item{display:grid; grid-template-columns:132px 1fr; gap:26px; padding:20px 0; border-bottom:1px dashed rgba(33,26,21,.22)}
+  .tl-item:last-child{border-bottom:none}
+  .tl-year{font-family:var(--serif); font-size:21px; color:var(--red); line-height:1.4}
+  .tl-year small{display:block; font-size:12px; color:var(--muted); font-family:inherit; letter-spacing:.06em}
+  .tl-body h3{font-size:17px; font-family:inherit; font-weight:700; margin:0 0 4px}
+  .tl-body p{margin:0; color:#4a3d33; font-size:15px; max-width:36em}
+
+  /* cards */
+  .cards{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:26px}
+  .card{background:rgba(255,255,255,.46); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+  .card h3{font-size:16px; font-family:inherit; font-weight:700; margin:0 0 6px}
+  .card .big{font-family:var(--serif); font-size:29px; color:var(--red); line-height:1.25; margin:4px 0 6px; letter-spacing:.01em}
+  .card p{font-size:14px; color:#4a3d33; margin:0}
+
+  /* zones */
+  .zones{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:26px}
+  .zone{border:1px solid var(--line); border-radius:14px; padding:20px; background:rgba(255,255,255,.46); position:relative; overflow:hidden}
+  .zone::after{content:""; position:absolute; right:-20px; bottom:-20px; width:90px; height:90px; border-radius:50%; background:radial-gradient(circle, rgba(163,39,27,.16), transparent 70%)}
+  .zone .fire{font-family:var(--serif); font-size:13px; letter-spacing:.18em; color:var(--gold)}
+  .zone h3{margin:6px 0 4px}
+  .zone .verb{color:var(--red); font-weight:700}
+  .zone p{font-size:13.5px; color:#4a3d33; margin:8px 0 0}
+
+  /* steps */
+  .steps{margin-top:22px; counter-reset:step}
+  .step{display:grid; grid-template-columns:52px 1fr; gap:18px; padding:18px 0; border-top:1px solid var(--line)}
+  .step .n{font-family:var(--serif); font-size:19px; color:var(--gold); letter-spacing:.08em; padding-top:2px}
+  .step h3{font-size:16.5px; font-family:inherit; font-weight:700; margin:0 0 2px}
+  .step p{margin:0; font-size:14.5px; color:#4a3d33; max-width:36em}
+  .note{background:rgba(163,39,27,.055); border-left:3px solid var(--red); border-radius:0 10px 10px 0; padding:15px 20px; font-size:14.5px; color:#4a3d33; margin-top:18px}
+  .note b{color:var(--red)}
+
+  /* game */
+  .game-head{max-width:44em}
+  .small{font-size:13.5px; color:var(--muted)}
+  .game{display:grid; grid-template-columns:330px 1fr; gap:30px; margin-top:30px; align-items:start}
+  .tray{border:1px solid var(--line); border-radius:16px; padding:18px; background:rgba(255,255,255,.48)}
+  .tray h3{font-size:15px; letter-spacing:.1em; color:var(--muted); font-family:inherit; font-weight:600; margin:0 0 12px}
+  .dishes{display:grid; gap:8px}
+  .dish{display:flex; justify-content:space-between; align-items:center; gap:10px; width:100%; padding:10px 12px;
+        border:1px solid var(--line); border-radius:10px; background:var(--paper); color:var(--ink);
+        font-size:14.5px; font-family:inherit; text-align:left; cursor:pointer; transition:.15s}
+  .dish:hover{border-color:rgba(163,39,27,.55); transform:translateY(-1px)}
+  .dish[aria-pressed="true"]{background:var(--red); border-color:var(--red); color:#fff}
+  .dish[aria-pressed="true"] .real{color:rgba(255,255,255,.75)}
+  .dish .ico{width:22px; height:22px; flex:0 0 22px}
+  .dish .real{font-size:12px; color:var(--muted); white-space:nowrap}
+  .dish .nm{flex:1}
+  .chip .ico{width:26px; height:26px; display:block; margin-bottom:1px}
+  .chip .nm{font-size:13px}
+  .chip .sec{font-size:11px}
+  .chip.over .sec{color:#ff9b7a}
+  .score{margin-top:16px; font-size:13.5px; color:var(--muted); line-height:1.7}
+  .score b{color:var(--red); font-family:var(--serif); font-size:18px}
+  .reset{margin-top:12px; width:100%; padding:9px; border:1px solid var(--line); border-radius:10px; background:transparent;
+         color:var(--muted); font-family:inherit; font-size:13.5px; cursor:pointer}
+  .reset:hover{border-color:var(--ink); color:var(--ink)}
+
+  .stove{min-width:0}
+  .zonebar{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px}
+  .zone-chip{font-size:12.5px; padding:5px 11px; border-radius:999px; border:1px solid var(--line); color:var(--muted); background:rgba(255,255,255,.4)}
+  .zone-chip b{color:var(--ink); font-weight:600}
+  .pot{position:relative; border-radius:28px; padding:12px; margin-top:46px; background:linear-gradient(180deg,#3b2a21,#241a15); box-shadow:var(--shadow), inset 0 0 0 1px rgba(255,220,170,.07); max-width:520px; margin-left:auto; margin-right:auto}
+  .pot::before,.pot::after{content:""; position:absolute; top:50%; width:34px; height:64px; border:8px solid #2b1f19; border-radius:8px; transform:translateY(-50%)}
+  .pot::before{left:-30px; border-right:none}
+  .pot::after{right:-30px; border-left:none}
+  .grid{display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,1fr); aspect-ratio:1/1; gap:4px; background:#241a15; border:7px solid #463024; border-radius:18px; overflow:hidden; box-shadow:inset 0 0 34px rgba(0,0,0,.45)}
+  .cell{position:relative; aspect-ratio:auto; min-height:0; border:none; padding:0; cursor:pointer; overflow:hidden;
+        display:flex; align-items:center; justify-content:center;
+        background:radial-gradient(circle at 52% 48%, #c8472d 0%, #a3271b 52%, #7c1a11 100%);
+        color:#f8e9cb; font-family:inherit; font-size:12px; letter-spacing:.1em}
+  .cell[data-zone="center"]{background:radial-gradient(circle at 50% 46%, #d4552f 0%, #ae2b1d 55%, #821c12 100%)}
+  .cell[data-zone="corner"]{background:radial-gradient(circle at 50% 50%, #a83a26 0%, #8f2418 55%, #6e170f 100%)}
+  .cell:hover{filter:brightness(1.1)}
+  .cell:focus-visible{outline:3px solid var(--gold); outline-offset:-3px}
+  .cell .ripple{position:absolute; inset:0; opacity:.5; pointer-events:none;
+    background-image:radial-gradient(rgba(255,220,170,.5) 1.5px, transparent 1.6px);
+    background-size:34px 34px; animation:drift 9s linear infinite}
+  .cell[data-zone="corner"] .ripple{animation-duration:16s; opacity:.28}
+  .cell[data-zone="cross"] .ripple{animation-duration:12s; opacity:.38}
+  @keyframes drift{from{background-position:0 0}to{background-position:0 -68px}}
+  .cell.occupied{cursor:default}
+  .chip{position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; gap:2px;
+        padding:8px 12px; border-radius:10px; background:rgba(46,20,14,.72); border:1px solid rgba(255,220,170,.35);
+        backdrop-filter:blur(2px); animation:pop .22s ease-out}
+  @keyframes pop{from{transform:scale(.7); opacity:0}to{transform:scale(1); opacity:1}}
+  .chip .nm{font-size:14px; letter-spacing:.08em}
+  .chip .sec{font-size:11.5px; color:#f0c98f; font-variant-numeric:tabular-nums}
+  .cell .empty-hint{opacity:0; transition:.2s; font-size:11.5px; letter-spacing:.12em; color:rgba(255,235,205,.8); position:relative; z-index:2}
+  .cell .zone-mark{position:absolute; top:7px; left:9px; font-size:11px; letter-spacing:.14em; color:rgba(255,235,205,.72); pointer-events:none}
+  .steam{position:absolute; left:50%; top:-52px; transform:translateX(-50%); display:flex; gap:34px; pointer-events:none; z-index:0}
+  .steam i{display:block; width:12px; height:44px; border-radius:50%; filter:blur(6px);
+           background:linear-gradient(to top, rgba(110,90,75,0), rgba(110,90,75,.24)); animation:steam 4.6s ease-in-out infinite}
+  .steam i:nth-child(2){height:66px; animation-delay:1.5s}
+  .steam i:nth-child(3){height:44px; animation-delay:3s}
+  @keyframes steam{0%{transform:translateY(12px) scaleY(.75); opacity:0}35%{opacity:.75}100%{transform:translateY(-22px) scaleY(1.15); opacity:0}}
+  .cell:hover .empty-hint{opacity:1}
+  .cell.occupied:hover .empty-hint{opacity:0}
+  .timer{position:relative; height:10px; border-radius:999px; background:rgba(33,26,21,.1); margin:16px 0 8px; overflow:hidden}
+  .timer .fill{position:absolute; inset:0 auto 0 0; width:0; background:linear-gradient(90deg,var(--gold),var(--red))}
+  .timer .band{position:absolute; top:0; bottom:0; background:rgba(63,91,70,.3); display:none}
+  .controls{display:flex; align-items:center; gap:14px; flex-wrap:wrap}
+  .hint{font-size:13.5px; color:var(--muted); flex:1; min-width:12em}
+  #liftBtn{padding:10px 26px; border-radius:999px; border:1px solid var(--red); background:var(--red); color:#fff;
+           font-family:inherit; font-size:14.5px; cursor:pointer; transition:.15s}
+  #liftBtn:disabled{background:transparent; color:var(--muted); border-color:var(--line); cursor:not-allowed}
+  #liftBtn:not(:disabled):hover{background:var(--red-2)}
+  .result{margin-top:18px; border-radius:14px; padding:18px 20px; border:1px solid var(--line); background:rgba(255,255,255,.5); display:none}
+  .result.show{display:block; animation:rise .25s ease-out}
+  @keyframes rise{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
+  .result .tag{display:inline-block; font-size:12px; letter-spacing:.14em; padding:3px 10px; border-radius:999px; margin-bottom:8px}
+  .result.good .tag{background:rgba(63,91,70,.14); color:var(--green)}
+  .result.ok .tag{background:rgba(185,138,52,.16); color:#8a621d}
+  .result.bad .tag{background:rgba(163,39,27,.12); color:var(--red)}
+  .result h3{font-size:17px; margin:0 0 6px}
+  .result p{font-size:14px; color:#4a3d33; margin:0 0 8px; max-width:40em}
+  .result .meta{font-size:12.5px; color:var(--muted)}
+
+  /* sources */
+  .sources{list-style:none; margin:22px 0 0; padding:0; counter-reset:src}
+  .sources li{position:relative; padding:12px 0 12px 38px; border-bottom:1px dashed rgba(33,26,21,.18); font-size:14px; color:#4a3d33}
+  .sources li::before{counter-increment:src; content:"[" counter(src) "]"; position:absolute; left:0; top:12px;
+                      font-size:12px; color:var(--gold); font-family:var(--serif)}
+  .sources a{color:var(--red); text-decoration:none; border-bottom:1px solid rgba(163,39,27,.3); word-break:break-all}
+  .sources a:hover{background:rgba(163,39,27,.08)}
+  .sources .meta{display:block; font-size:12.5px; color:var(--muted); margin-top:2px}
+  .disclaimer{font-size:13px; color:var(--muted); margin-top:20px; max-width:46em}
+
+  footer{border-top:1px solid var(--line); padding:34px 0 46px; font-size:12.5px; color:var(--muted)}
+  footer .row{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap}
+
+  @media (max-width:920px){
+    .wrap{padding:0 20px}
+    .hero{grid-template-columns:1fr; gap:20px; padding-top:44px; padding-bottom:40px}
+    .hero-art{order:-1; max-width:360px; margin:0 auto 14px}
+    .links{display:none}
+    section{padding:62px 0}
+    .split{grid-template-columns:1fr; gap:26px}
+    .cards,.zones{grid-template-columns:1fr}
+    .game{grid-template-columns:1fr}
+    .tray{padding:14px}
+    .dishes{grid-template-columns:1fr 1fr; gap:8px}
+    .dish{font-size:13.5px; padding:9px 10px}
+    .score{margin-top:12px}
+    .tl-item{grid-template-columns:1fr; gap:4px}
+    .pot::before,.pot::after{display:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#game">跳到互动</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <p class="brand">一口锅里的<b>山城</b></p>
+    <nav class="links" aria-label="页面导航">
+      <a href="#origin">来历</a>
+      <a href="#why">山城</a>
+      <a href="#grid">九宫格</a>
+      <a href="#base">底料</a>
+      <a href="#game">烫火锅</a>
+      <a href="#sources">来源</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ================= HERO ================= -->
+  <section id="top" style="border-top:none; padding-top:0">
+    <div class="wrap hero">
+      <div>
+        <p class="eyebrow">重庆 · 长江与嘉陵江交汇处</p>
+        <h1>一口锅里的<br><span class="nw">山城</span><span class="thin">重庆火锅 · 从码头到九宫格</span></h1>
+        <p class="lede">一百多年前的码头边，船工把没人要的牛下水丢进一锅辣椒水里。今天，这口锅是重庆最响的一张名片。这个页面只想让你记住三件事：<em>麻辣是两套感官</em>，<em>九宫格分的是火候不是味道</em>，<em>每样菜都有它该待的格子和该捞的时刻</em>。</p>
+        <div class="cta">
+          <a class="btn primary" href="#game">直接下锅 →</a>
+          <a class="btn" href="#origin">先看来历</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <svg viewBox="0 0 460 400" role="img" aria-label="一只九宫格火锅的线描插画，红汤上有蒸汽与辣椒">
+          <defs>
+            <linearGradient id="broth" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#c8472d"/><stop offset="1" stop-color="#8b1f13"/>
+            </linearGradient>
+            <linearGradient id="steam" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0" stop-color="#8a7563" stop-opacity=".55"/><stop offset="1" stop-color="#8a7563" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke="#241c17" stroke-width="2.4" stroke-linecap="round">
+            <path d="M180 78c-14-16 10-26 0-42M232 70c-12-14 8-24 0-38M286 80c-13-15 9-25 0-40" stroke="url(#steam)" stroke-width="5"/>
+            <path d="M96 236h268l-16 92c-3 18-18 30-36 30H148c-18 0-33-12-36-30z" fill="#2a1e18" stroke="#241c17"/>
+            <ellipse cx="230" cy="232" rx="136" ry="44" fill="url(#broth)" stroke="#241c17"/>
+            <ellipse cx="230" cy="232" rx="118" ry="34" fill="none" stroke="rgba(255,220,170,.55)" stroke-width="1.4"/>
+            <path d="M230 199v66M196 206v58M264 206v58M134 217h192M142 247h176" stroke="rgba(255,225,180,.75)" stroke-width="2"/>
+            <path d="M96 250c-26-6-42 4-46 16M364 250c26-6 42 4 46 16" stroke-width="3"/>
+            <g fill="#e0b45c" stroke="#241c17" stroke-width="1.6">
+              <ellipse cx="176" cy="222" rx="9" ry="5" transform="rotate(-18 176 222)"/>
+              <ellipse cx="286" cy="244" rx="8" ry="4.5" transform="rotate(12 286 244)"/>
+            </g>
+            <g fill="none" stroke="#3f5b46" stroke-width="2">
+              <circle cx="252" cy="218" r="4"/><circle cx="258" cy="214" r="4"/><circle cx="248" cy="212" r="4"/>
+            </g>
+          </g>
+          <text x="230" y="384" text-anchor="middle" font-family="Songti SC, SimSun, serif" font-size="15" fill="#6f5f51" letter-spacing="6">九 宫 格</text>
+        </svg>
+        <span class="cap">牛油 · 辣椒 · 花椒</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 01 来历 ================= -->
+  <section id="origin">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">01</span><h2>码头上的那口锅</h2></div>
+      <p class="sub">火锅不是先有店、后有客，而是先有码头、后有锅。</p>
+
+      <div class="split" style="margin-top:30px">
+        <div class="body">
+          <p>重庆是长江与嘉陵江抱出来的城。清末民初，沿江码头聚着船工、纤夫、挑夫和小贩，干的是重活，挣的是零钱。牛肉贵，牛下水便宜，于是有人把牛毛肚、牛肝、牛腰这些“下脚料”洗净，扔进一锅加满辣椒、花椒和盐的滚水里。</p>
+          <p>辣和麻，最初不是为了好吃，是为了下饭、发汗、去湿。<sup><a href="#src1">1</a></sup>小贩挑着担子沿街卖：一头是泥炉，一头是带格子的洋铁盆——<b>一人一格，且烫且吃</b>，吃完按格子算钱。这就是九宫格最早的样子，也是“火锅”这个名字里那个“烫”字的来处。</p>
+          <p>民国十年（1921年）前后，洋铁盆换成了赤铜小锅，从担头搬上饭桌，蘸料也交给食客自己配。<sup><a href="#src1">1</a></sup>再往后，才是我们今天熟悉的店堂、九宫格和油碟。</p>
+        </div>
+        <figure class="figure">
+          <svg viewBox="0 0 520 300" role="img" aria-label="长江与嘉陵江在朝天门交汇的示意图">
+            <g fill="none" stroke="#8b6f57" stroke-linecap="round">
+              <path d="M18 66C118 78 206 120 302 152" stroke-width="24" opacity=".14"/>
+              <path d="M18 66C118 78 206 120 302 152" stroke-width="1.8"/>
+              <path d="M18 262C130 244 222 192 302 158" stroke-width="24" opacity=".14"/>
+              <path d="M18 262C130 244 222 192 302 158" stroke-width="1.8"/>
+              <path d="M302 154C368 152 434 150 502 150" stroke-width="24" opacity=".14"/>
+              <path d="M302 154C368 152 434 150 502 150" stroke-width="1.8"/>
+              <path d="M330 150v-34h34v34z" stroke="#a3271b" stroke-width="1.6"/>
+              <path d="M330 161h34M341 116v34M353 116v34" stroke="#a3271b" stroke-width="1.2" opacity=".7"/>
+              <path d="M330 132h-18" stroke="#a3271b" stroke-width="1.4" stroke-dasharray="4 4"/>
+              <circle cx="302" cy="154" r="5.5" fill="#a3271b" stroke="none"/>
+            </g>
+            <g fill="#6f5f51" font-family="Songti SC, SimSun, serif" font-size="14" letter-spacing="2">
+              <text x="96" y="104" transform="rotate(14 96 104)">嘉陵江</text>
+              <text x="104" y="236" transform="rotate(-14 104 236)">长江</text>
+              <text x="366" y="196">朝天门</text>
+              <text x="366" y="106" letter-spacing="3" fill="#a3271b">九宫格</text>
+            </g>
+          </svg>
+          <figcaption>两江在朝天门交汇，码头沿江岸长出来；火锅从码头上来，又回到江边。</figcaption>
+        </figure>
+      </div>
+
+      <div class="tl" aria-label="重庆火锅大事记">
+        <div class="tl-item">
+          <div class="tl-year">明末清初<small>约 17 世纪</small></div>
+          <div class="tl-body"><h3>江边出现“毛肚火锅”</h3><p>船工、小贩以牛杂就辣椒花椒水煮食，一人一格，且烫且吃。起源细节说法不一，这是流传最广的一种。<sup><a href="#src1">1</a></sup></p></div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">1921 年前后<small>民国十年</small></div>
+          <div class="tl-body"><h3>从担头搬上桌</h3><p>赤铜小锅取代洋铁盆，蘸料由食客自配，火锅从街头吃食变成店堂生意。<sup><a href="#src1">1</a></sup></p></div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">2009<small>市级非遗</small></div>
+          <div class="tl-body"><h3>火锅进入非遗名录</h3><p>重庆火锅（传统制作技艺）列入重庆市第二批市级非物质文化遗产代表性项目名录。<sup><a href="#src7">7</a></sup></p></div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">2016<small>文化符号</small></div>
+          <div class="tl-body"><h3>“重庆火锅”当选十大文化符号之首</h3><p>同年，重庆被中国烹饪协会评定为“火锅之都”。<sup><a href="#src1">1</a></sup></p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 02 为什么是重庆 ================= -->
+  <section id="why">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">02</span><h2>为什么这口锅生在重庆</h2></div>
+      <p class="sub">口味不是凭空长出来的。山、江、雾、湿，先给了条件。</p>
+
+      <div class="cards">
+        <div class="card">
+          <h3>两江抱城</h3>
+          <p class="big">长江 × 嘉陵江</p>
+          <p>两江在朝天门交汇，码头密、商旅多，牛羊肉与下水在这里聚散。火锅的原料和客人，都是码头带来的。<sup><a href="#src1">1</a></sup></p>
+        </div>
+        <div class="card">
+          <h3>空气湿度</h3>
+          <p class="big">70%–80%</p>
+          <p>重庆年平均相对湿度多在 70%–80%，属全国高湿区；多云雾、日照少，冬春尤甚。<sup><a href="#src2">2</a></sup></p>
+        </div>
+        <div class="card">
+          <h3>牛油做底</h3>
+          <p class="big">重庆牛油 · 成都清油</p>
+          <p>重庆火锅多用牛油，成都火锅多用清油；动物油脂能溶住辣椒与香料的香味，冷却后还会凝成一层红油。<sup><a href="#src5">5</a></sup></p>
+        </div>
+      </div>
+
+      <div class="note" style="margin-top:26px">
+        <b>一句实话：</b>“吃辣祛湿”是重庆人自己的饮食经验，不是医学结论。潮湿气候确实塑造了这里的口味，但别把火锅当药方。
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 03 九宫格 ================= -->
+  <section id="grid">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">03</span><h2>九宫格不是九个味，是九个火候</h2></div>
+      <p class="sub">同一个锅底，九个格子的温度却不一样。分格最初是为了拼桌，后来才被吃出了讲究。</p>
+
+      <div class="body" style="margin-top:26px">
+        <p>最早的九宫格，是陌生人拼一锅时“各吃各格、按格算钱”的办法。<sup><a href="#src6">6</a></sup>锅子大了，格子多了，人们才发现：<b>中间的格子滚得最凶，四角只是微微冒泡</b>。于是分格从“分账”变成了“分火”。</p>
+        <p>今天的规矩大致是：<b>中心格烫、十字格煮、四角格焖</b>。烫是几秒钟的事，吃的是脆嫩；煮要几分钟，吃的是入味；焖要二十分钟以上，吃的是软烂。<sup><a href="#src6">6</a></sup></p>
+        <p>所以，把毛肚丢进四角格，不是“火小了慢慢熟”，是根本烫不出那个脆。格子错了，时间再准也没用。</p>
+      </div>
+
+      <div class="zones">
+        <div class="zone">
+          <span class="fire">火最猛</span>
+          <h3>中心格</h3>
+          <p><span class="verb">烫</span>　汤一直在翻滚。毛肚、鸭肠、腰片，10–20 秒。<sup><a href="#src6">6</a></sup></p>
+        </div>
+        <div class="zone">
+          <span class="fire">火居中</span>
+          <h3>十字格</h3>
+          <p><span class="verb">煮</span>　微微沸腾。黄喉、郡花、麻辣牛肉，2–10 分钟。<sup><a href="#src6">6</a></sup></p>
+        </div>
+        <div class="zone">
+          <span class="fire">火最静</span>
+          <h3>四角格</h3>
+          <p><span class="verb">焖</span>　只冒小泡。脑花、鳝鱼、肥肠，20 分钟以上。<sup><a href="#src6">6</a></sup></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 04 底料 ================= -->
+  <section id="base">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">04</span><h2>一锅底料，炒的是时间</h2></div>
+      <p class="sub">牛油、豆瓣、辣椒、花椒、姜蒜、醪糟、冰糖、香料——几十样东西，一口锅，几个小时。</p>
+
+      <div class="split" style="margin-top:28px">
+        <div>
+          <div class="steps">
+            <div class="step"><div class="n">一</div><div><h3>炼牛油</h3><p>牛油下锅化开，火不能太急。油温过高，油脂氧化、酸价升高，底料会发苦。<sup><a href="#src5">5</a></sup></p></div></div>
+            <div class="step"><div class="n">二</div><div><h3>下豆瓣与糍粑海椒</h3><p>郫县豆瓣出酱香，干辣椒煮软舂成茸（糍粑海椒）出辣与色。辣椒红色素慢慢溶进牛油，油色越炒越红亮。<sup><a href="#src5">5</a></sup></p></div></div>
+            <div class="step"><div class="n">三</div><div><h3>下花椒与香料</h3><p>花椒的麻来自山椒素，久炒会散；八角、桂皮、草果、香叶等香料负责香气层次。<sup><a href="#src4">4</a></sup><sup><a href="#src5">5</a></sup></p></div></div>
+            <div class="step"><div class="n">四</div><div><h3>下醪糟与冰糖</h3><p>回甜、提鲜、压住燥辣，也让汤色更润。各店配方不同，这一步最见师傅手感。</p></div></div>
+            <div class="step"><div class="n">五</div><div><h3>慢炒、冷却</h3><p>小火慢炒到水汽收干，关火冷却，凝成一块红油底料。重庆一家老店的底料，要用三十余种材料。<sup><a href="#src8">8</a></sup></p></div></div>
+          </div>
+          <div class="note">
+            <b>为什么要用牛油？</b>辣椒素和许多香味物质是脂溶性的，牛油像溶剂，把辣味和香气“装”进汤里，再裹在菜上；这也是重庆火锅比清油火锅更厚重的原因之一。<sup><a href="#src3">3</a></sup><sup><a href="#src5">5</a></sup>
+          </div>
+        </div>
+        <figure class="figure">
+          <svg viewBox="0 0 460 360" role="img" aria-label="炒制火锅底料的铁锅与火焰线描插画">
+            <g fill="none" stroke="#241c17" stroke-width="2.2" stroke-linecap="round">
+              <path d="M84 186h292l-40 96c-6 14-20 22-34 22H158c-14 0-28-8-34-22z" fill="#2a1e18"/>
+              <ellipse cx="230" cy="186" rx="146" ry="30" fill="#8b1f13" stroke="#241c17"/>
+              <ellipse cx="230" cy="184" rx="126" ry="22" fill="#a3271b" stroke="rgba(255,220,170,.5)" stroke-width="1.4"/>
+              <path d="M96 250c-20 0-32 8-38 18M364 250c20 0 32 8 38 18" stroke-width="3"/>
+              <path d="M300 120l40-54" stroke-width="4"/>
+              <ellipse cx="344" cy="62" rx="16" ry="10" transform="rotate(-40 344 62)" fill="#e9dcc6" stroke-width="2"/>
+              <path d="M186 150c-10-14 8-22 0-34M230 144c-10-14 8-22 0-34M274 150c-10-14 8-22 0-34" stroke="#8a7563" stroke-width="4" opacity=".5"/>
+              <g stroke="#c8472d" stroke-width="2.4">
+                <path d="M168 310c8-18 20-18 28 0M210 316c8-18 20-18 28 0M252 310c8-18 20-18 28 0"/>
+              </g>
+              <g fill="#3f5b46" stroke="#241c17" stroke-width="1.4">
+                <circle cx="196" cy="176" r="4"/><circle cx="204" cy="170" r="4"/><circle cx="190" cy="168" r="4"/>
+              </g>
+              <g fill="#e0b45c" stroke="#241c17" stroke-width="1.2">
+                <ellipse cx="268" cy="180" rx="7" ry="4" transform="rotate(18 268 180)"/>
+              </g>
+            </g>
+            <text x="230" y="350" text-anchor="middle" font-family="Songti SC, SimSun, serif" font-size="13" fill="#6f5f51" letter-spacing="4">炒 料</text>
+          </svg>
+          <figcaption>牛油化开，下料，慢炒——底料是火锅的底子。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 05 GAME ================= -->
+  <section id="game">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">05</span><h2>夹菜烫火锅</h2></div>
+      <p class="sub game-head">六样菜，三口火。选一样菜，放进对的格子，等到该捞的时候再捞。格子错了，时间再准也不算数。</p>
+      <p class="small">说明：锅里的秒数是压缩过的。真实要煮几分钟的菜，这里十几秒就到点，只为让你体会“该等多久”的差别；每道菜的真实时间会写在结果里。</p>
+
+      <div class="game">
+        <aside class="tray" aria-label="菜盘">
+          <h3>菜　盘</h3>
+          <div class="dishes" id="dishList"></div>
+          <div class="score">战绩：<b id="scorePerfect">0</b> / 6 完美<br><span id="scoreTip">还没下过筷。</span></div>
+          <button class="reset" id="resetBtn" type="button">重新开锅</button>
+        </aside>
+
+        <div class="stove">
+          <div class="zonebar" aria-hidden="true">
+            <span class="zone-chip"><b>中心格</b> 滚 · 烫</span>
+            <span class="zone-chip"><b>十字格</b> 沸 · 煮</span>
+            <span class="zone-chip"><b>四角格</b> 微沸 · 焖</span>
+          </div>
+
+          <div class="pot">
+            <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="grid" id="potGrid" role="group" aria-label="九宫格火锅，点格子下菜"></div>
+          </div>
+
+          <div class="timer" aria-hidden="true"><div class="fill" id="timerFill"></div><div class="band" id="timerBand"></div></div>
+          <div class="controls">
+            <p class="hint" id="hint" aria-live="polite">先选一样菜。</p>
+            <button id="liftBtn" type="button" disabled>捞起</button>
+          </div>
+
+          <div class="result" id="result" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 06 锅边 ================= -->
+  <section id="ritual">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">06</span><h2>锅边的几样讲究</h2></div>
+      <p class="sub">一口锅端上来，还有油碟、锅型和存放的学问。</p>
+      <div class="cards">
+        <div class="card">
+          <h3>油碟：不只是蘸料</h3>
+          <p>香油加蒜泥，第一是降温——刚出锅的菜滚烫，裹一层油再入口；第二是增香；蒜泥还有杀菌的作用。香油不是让菜更油，是给菜“垫”一层。</p>
+        </div>
+        <div class="card">
+          <h3>锅型：牛油与清油</h3>
+          <p>重庆多用牛油，味厚；成都多用清油，味轻。九宫格之外，还有鸳鸯锅、子母锅，都是把不同火候或不同辣度放进同一张桌子。</p>
+        </div>
+        <div class="card">
+          <h3>底料：冷藏，别晒</h3>
+          <p>底料是油脂制品，光照和高温会加快氧化，酸价、过氧化值都会往上走。<sup><a href="#src5">5</a></sup>开封后冷藏，尽快用完；自己炒的底料分块冷冻，吃多少取多少。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SOURCES ================= -->
+  <section id="sources">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">07</span><h2>资料来源</h2></div>
+      <p class="sub">页面里的时间、地名、数据与工艺，均以下列公开资料为据；访问日期为 2026 年 12 月 5 日。</p>
+      <ol class="sources">
+        <li id="src1">《山城重庆，麻辣红汤里沸腾的人情味》，中国网，2020-12-10。<span class="meta">用于：码头起源、一人一格、1921 年铜锅上桌、2016 年文化符号。</span><a href="http://news.china.com.cn/2020-12/10/content_76999089.htm" target="_blank" rel="noopener">http://news.china.com.cn/2020-12/10/content_76999089.htm</a></li>
+        <li id="src2">《重庆市气候概况》，中国天气网重庆站，2010-09-02。<span class="meta">用于：年平均相对湿度 70%–80%、高湿区、多云雾、日照少。</span><a href="https://cq.weather.com.cn/gywm/09/974787.shtml" target="_blank" rel="noopener">https://cq.weather.com.cn/gywm/09/974787.shtml</a></li>
+        <li id="src3">《［科普中国］热辣味》，科普中国，2021-12-31。<span class="meta">用于：辣椒素与 TRPV1 受体、辣是痛觉而非味觉。</span><a href="https://www.kepuchina.cn/article/articleinfo?business_type=100&amp;classify=0&amp;ar_id=256768" target="_blank" rel="noopener">https://www.kepuchina.cn/article/articleinfo?business_type=100&amp;classify=0&amp;ar_id=256768</a></li>
+        <li id="src4">《花椒虽美味，小心有窒息危险》，人民网·科普中国，2023-05-05。<span class="meta">用于：麻是触觉；羟基甲位山椒醇（山椒素）激活 RA1 神经纤维。</span><a href="http://kpzg.people.com.cn/BIG5/n1/2023/0505/c404214-32678778.html" target="_blank" rel="noopener">http://kpzg.people.com.cn/BIG5/n1/2023/0505/c404214-32678778.html</a></li>
+        <li id="src5">《［一等奖］漫谈火锅》，中国化学会，2026-07-27。<span class="meta">用于：牛油与清油之别、美拉德反应、牛油熬制的温度与时间、辣椒素浸取、香料风味物质、油脂氧化指标。</span><a href="https://www.chemsoc.org.cn/popular/articles/2024/a7385.html" target="_blank" rel="noopener">https://www.chemsoc.org.cn/popular/articles/2024/a7385.html</a></li>
+        <li id="src6">《干货！从此不说自己会吃重庆火锅！》，海峡网（转搜狐旅游），2016-06-30。<span class="meta">用于：九宫格三区（烫／煮／焖）及 10–20 秒、2–10 分钟、20 分钟以上的时间范围；油碟三作用。</span><a href="http://www.hxnews.com/travel/lyzx/201606/30/895132.shtml" target="_blank" rel="noopener">http://www.hxnews.com/travel/lyzx/201606/30/895132.shtml</a></li>
+        <li id="src7">《火锅入围重庆市第二批市级非物质文化遗产》，中国新闻网，2009-10-14。<span class="meta">用于：2009 年进入重庆市第二批市级非遗名录。</span><a href="http://www.chinanews.com.cn/qxcz/news/2009/10-14/1909139.shtml" target="_blank" rel="noopener">http://www.chinanews.com.cn/qxcz/news/2009/10-14/1909139.shtml</a></li>
+        <li id="src8">《百年火锅香 合川滋味长》，今日合川网，2026-02-02。<span class="meta">用于：底料以牛油为主、配豆瓣辣椒大蒜等三十余种材料手工熬制；“唐氏牛油火锅底料熬制技艺”2022 年列入合川区第七批非遗。</span><a href="https://shareapp.cqliving.com/8/web/article/1467817784262086656/web/content_1467817784262086656.htm" target="_blank" rel="noopener">https://shareapp.cqliving.com/8/web/article/1467817784262086656/web/content_1467817784262086656.htm</a></li>
+      </ol>
+      <p class="disclaimer">说明：重庆火锅的起源细节（明末清初说、清末民初说）在公开资料中并不统一，本页取流传较广的一说并已注明；具体配方与炒制火候因店而异，本页只讲常见路数。凡本页与所引原文不合处，以原文为准。</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <span>《人工智能导论》第 2 次作业 · 10255401017 蒋劭棠</span>
+    <span>网页由 AI 辅助生成，事实经人工核对；资料链接见上。</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var ZONES = {
+    center: { name:"中心格", fire:"滚", verb:"烫" },
+    cross:  { name:"十字格", fire:"沸", verb:"煮" },
+    corner: { name:"四角格", fire:"微沸", verb:"焖" }
+  };
+
+  var ICONS = {
+    maodu:   "<svg class='ico' viewBox='0 0 32 32' aria-hidden='true'><path d='M5 20c3-8 6 6 9-2s6 6 9-2' fill='none' stroke='#5d3526' stroke-width='5' stroke-linecap='round'/><path d='M7 12l1.4 2M12 10l1.4 2M17 11l1.4 2M22 9l1.4 2' stroke='#8a5a44' stroke-width='1.2' stroke-linecap='round'/></svg>",
+    yachang: "<svg class='ico' viewBox='0 0 32 32' aria-hidden='true'><path d='M7 22c0-8 18-8 18 0s-14 8-14 0 8-8 8 0' fill='none' stroke='#d98b7e' stroke-width='3.4' stroke-linecap='round'/></svg>",
+    yaopian: "<svg class='ico' viewBox='0 0 32 32' aria-hidden='true'><ellipse cx='16' cy='16' rx='11' ry='7' fill='#e3b0a6' stroke='#a4665c' stroke-width='1.6' transform='rotate(-20 16 16)'/><path d='M11 14l10 4' stroke='#a4665c' stroke-width='1.2'/></svg>",
+    huanghou:"<svg class='ico' viewBox='0 0 32 32' aria-hidden='true'><path d='M9 8c10 0 14 4 14 8s-4 8-14 8' fill='none' stroke='#efe0c6' stroke-width='6' stroke-linecap='round'/><path d='M9 8c10 0 14 4 14 8s-4 8-14 8' fill='none' stroke='#b9a37f' stroke-width='1'/></svg>",
+    junhua:  "<svg class='ico' viewBox='0 0 32 32' aria-hidden='true'><circle cx='16' cy='16' r='10' fill='#b5563f'/><path d='M16 6v20M6 16h20M9 9l14 14M23 9L9 23' stroke='#7d2f20' stroke-width='1.4'/></svg>",
+    naohua:  "<svg class='ico' viewBox='0 0 32 32' aria-hidden='true'><path d='M8 18c0-6 16-7 16 0 0 6-16 7-16 0z' fill='#e9b7b2' stroke='#b97f78' stroke-width='1.4'/><path d='M11 16c2-3 4 1 6-1s4 2 6-1' fill='none' stroke='#b97f78' stroke-width='1'/></svg>"
+  };
+
+  var DISHES = [
+    { id:"maodu",   name:"毛肚", zone:"center", target:12, real:"约 10–20 秒",   tip:"七上八下，卷边就捞。" },
+    { id:"yachang", name:"鸭肠", zone:"center", target:10, real:"约 10–20 秒",   tip:"烫到打卷、变透亮。" },
+    { id:"yaopian", name:"腰片", zone:"center", target:15, real:"约 10–20 秒",   tip:"薄片，久烫就柴。" },
+    { id:"huanghou",name:"黄喉", zone:"cross",  target:18, real:"约 2–10 分钟",  tip:"煮透才脆，别急着捞。" },
+    { id:"junhua",  name:"郡花", zone:"cross",  target:16, real:"约 2–10 分钟",  tip:"花刀张开，就是熟了。" },
+    { id:"naohua",  name:"脑花", zone:"corner", target:20, real:"20 分钟以上",   tip:"小火焖透，才绵软不腥。" }
+  ];
+
+  var state = {
+    selected:null, cooking:null, raf:0, start:0,
+    perfect:{}, misses:{}, lastResult:null
+  };
+
+  var dishList = document.getElementById("dishList");
+  var grid = document.getElementById("potGrid");
+  var hint = document.getElementById("hint");
+  var liftBtn = document.getElementById("liftBtn");
+  var result = document.getElementById("result");
+  var timerFill = document.getElementById("timerFill");
+  var timerBand = document.getElementById("timerBand");
+  var scorePerfect = document.getElementById("scorePerfect");
+  var scoreTip = document.getElementById("scoreTip");
+  var resetBtn = document.getElementById("resetBtn");
+
+  function zoneOf(i){
+    if (i === 4) return "center";
+    if (i === 1 || i === 3 || i === 5 || i === 7) return "cross";
+    return "corner";
+  }
+
+  function buildTray(){
+    dishList.innerHTML = "";
+    DISHES.forEach(function(d){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "dish";
+      b.setAttribute("aria-pressed","false");
+      b.dataset.id = d.id;
+      b.innerHTML = ICONS[d.id] + '<span class="nm">' + d.name + '</span><span class="real">' + d.real + '</span>';
+      b.addEventListener("click", function(){ selectDish(d.id); });
+      dishList.appendChild(b);
+    });
+  }
+
+  function buildGrid(){
+    grid.innerHTML = "";
+    for (var i = 0; i < 9; i++){
+      var z = zoneOf(i);
+      var c = document.createElement("button");
+      c.type = "button";
+      c.className = "cell";
+      c.dataset.zone = z;
+      c.dataset.index = String(i);
+      c.setAttribute("aria-label", ZONES[z].name + "，点击下菜");
+      c.innerHTML = '<span class="ripple"></span><span class="zone-mark">' + ZONES[z].verb + '</span><span class="empty-hint">下锅</span>';
+      c.addEventListener("click", function(ev){ place(ev.currentTarget); });
+      grid.appendChild(c);
+    }
+  }
+
+  function selectDish(id){
+    if (state.cooking) { hint.textContent = "锅里还有菜，先捞起来。"; return; }
+    state.selected = id;
+    var d = dish(id);
+    Array.prototype.forEach.call(dishList.children, function(el){
+      el.setAttribute("aria-pressed", el.dataset.id === id ? "true" : "false");
+    });
+    hint.textContent = "把「" + d.name + "」放进哪一格？";
+    timerFill.style.width = "0";
+    if (state.misses[id]) showBand(d); else hideBand();
+  }
+
+  function dish(id){
+    for (var i=0;i<DISHES.length;i++) if (DISHES[i].id === id) return DISHES[i];
+    return null;
+  }
+
+  function place(cell){
+    if (state.cooking) { hint.textContent = "锅里还有菜，先捞起来。"; return; }
+    if (!state.selected) { hint.textContent = "先在左边选一样菜。"; return; }
+    var d = dish(state.selected);
+    var z = cell.dataset.zone;
+
+    var chip = document.createElement("span");
+    chip.className = "chip";
+    chip.innerHTML = ICONS[d.id] + '<span class="nm">' + d.name + '</span><span class="sec">0.0 s</span>';
+    cell.classList.add("occupied");
+    cell.appendChild(chip);
+
+    state.cooking = { dish:d, cell:cell, chip:chip, zone:z, warned:false };
+    state.start = performance.now();
+    liftBtn.disabled = false;
+    hint.textContent = "盯着秒数，到点就捞。";
+    result.className = "result";
+    tick();
+  }
+
+  function tick(){
+    if (!state.cooking) return;
+    var t = (performance.now() - state.start) / 1000;
+    var d = state.cooking.dish;
+    state.cooking.chip.querySelector(".sec").textContent = t.toFixed(1) + " s";
+    timerFill.style.width = Math.min(t / (d.target * 1.8), 1) * 100 + "%";
+    if (t > d.target + 6 && !state.cooking.warned){
+      state.cooking.warned = true;
+      state.cooking.chip.classList.add("over");
+      hint.textContent = "再烫就老了，赶紧捞。";
+    }
+    state.raf = requestAnimationFrame(tick);
+  }
+
+  function lift(){
+    if (!state.cooking) return;
+    cancelAnimationFrame(state.raf);
+    var t = (performance.now() - state.start) / 1000;
+    var d = state.cooking.dish;
+    var cell = state.cooking.cell;
+
+    state.cooking = null;
+    liftBtn.disabled = true;
+    cell.classList.remove("occupied");
+    var chip = cell.querySelector(".chip");
+    if (chip) chip.remove();
+
+    timerFill.style.width = "0";
+    hideBand();
+    judge(d, t, cell.dataset.zone);
+  }
+
+  // v2：先看格子，再看秒数。格子错了，时间再准也不算数。
+  function judge(d, t, zone){
+    if (zone !== d.zone){
+      state.misses[d.id] = true;
+      render(d, "bad", "火不对", zoneMessage(d, zone), t, zone);
+      return;
+    }
+    var diff = t - d.target;
+    var tone, title, line;
+    if (Math.abs(diff) <= 1){ tone = "good"; title = "正好"; line = "格子对，火候也对，起锅。"; }
+    else if (diff < 0){ tone = diff < -2.5 ? "bad" : "ok"; title = diff < -2.5 ? "还生" : "偏早"; line = "格子对了，就是心急了点。"; }
+    else { tone = diff > 2.5 ? "bad" : "ok"; title = diff > 2.5 ? "老了" : "偏晚"; line = "格子对了，就是多烫了一会儿。"; }
+
+    if (tone === "good") state.perfect[d.id] = true;
+    else state.misses[d.id] = true;
+
+    render(d, tone, title, line, t, zone);
+  }
+
+  function zoneMessage(d, zone){
+    var want = ZONES[d.zone], got = ZONES[zone];
+    var msg = {
+      "center>cross": "十字格只是微沸，“烫”的菜在这里会拖成“煮”，脆劲就没了。",
+      "center>corner": "四角格只冒小泡，菜在这儿泡不熟，更烫不出那口脆。",
+      "cross>center": "中心格滚得太急，外面老了，里面还没透。",
+      "cross>corner": "四角格火太弱，煮不透，咬开还是生的。",
+      "corner>center": "中心格翻滚得最凶，要静静焖的东西会被滚散，外面老、里面生。",
+      "corner>cross": "十字格还不够静，焖不透，腥气去不掉。"
+    }[d.zone + ">" + zone];
+    return msg + "这道菜该在" + want.name + "（" + want.verb + "）。";
+  }
+
+  function render(d, tone, title, line, t, zone){
+    result.className = "result show " + tone;
+    result.innerHTML =
+      '<span class="tag">' + title + '</span>' +
+      '<h3>' + d.name + '：' + (tone === "good" ? "这一筷可以" : "这一筷差点意思") + '</h3>' +
+      '<p>' + line + '</p>' +
+      '<p class="meta">' + (zone === d.zone ? "格子对了。" : "你放的是" + ZONES[zone].name + "，该放" + ZONES[d.zone].name + "。") +
+      '你用了 ' + t.toFixed(1) + ' 秒；这道菜该用 ' + d.target + ' 秒（真实 ' + d.real + '）。' + d.tip + '</p>';
+
+    var n = Object.keys(state.perfect).length;
+    scorePerfect.textContent = String(n);
+    scoreTip.textContent = n === 6 ? "六样全中，可以摆摊了。" : "已试 " + Object.keys(merged()).length + " 样。";
+    hint.textContent = "再选一样菜，或者把刚才那道重来一次。";
+  }
+
+  function merged(){
+    var o = {};
+    Object.keys(state.perfect).forEach(function(k){ o[k]=1; });
+    Object.keys(state.misses).forEach(function(k){ o[k]=1; });
+    return o;
+  }
+
+  function showBand(d){
+    var total = d.target * 1.8;
+    timerBand.style.display = "block";
+    timerBand.style.left = ((d.target - 1) / total * 100) + "%";
+    timerBand.style.width = (2 / total * 100) + "%";
+  }
+
+  function hideBand(){
+    timerBand.style.display = "none";
+  }
+
+  function reset(){
+    cancelAnimationFrame(state.raf);
+    state.selected = null; state.cooking = null; state.perfect = {}; state.misses = {};
+    timerFill.style.width = "0";
+    timerBand.style.display = "none";
+    result.className = "result";
+    result.innerHTML = "";
+    hint.textContent = "先选一样菜。";
+    liftBtn.disabled = true;
+    scorePerfect.textContent = "0";
+    scoreTip.textContent = "还没下过筷。";
+    Array.prototype.forEach.call(dishList.children, function(el){ el.setAttribute("aria-pressed","false"); });
+    Array.prototype.forEach.call(grid.children, function(el){
+      el.classList.remove("occupied");
+      var chip = el.querySelector(".chip"); if (chip) chip.remove();
+    });
+  }
+
+  liftBtn.addEventListener("click", function(){ lift(); });
+  resetBtn.addEventListener("click", reset);
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && state.cooking) lift();
+  });
+
+  // 阅读进度条
+  var progress = document.getElementById("progress");
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    progress.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+  }
+  window.addEventListener("scroll", onScroll, { passive:true });
+  onScroll();
+
+  buildTray();
+  buildGrid();
+})();
+</script>
+</body>
+</html>
